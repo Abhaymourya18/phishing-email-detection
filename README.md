@@ -1,50 +1,49 @@
 # 🛡️ Email Phishing Detection System
 
-A machine learning-powered web application that detects whether an email is **Phishing** or **Legitimate** using multiple classification algorithms. The application provides predictions along with confidence scores and comparative model performance.
+A Machine Learning-powered web application that detects whether an email is **Phishing** or **Legitimate** using Natural Language Processing (NLP) and multiple machine learning algorithms.
 
 ---
 
 ## 📌 Overview
 
-Email phishing attacks continue to be one of the most common cybersecurity threats. This project leverages Natural Language Processing (NLP) and Machine Learning to classify email content into phishing or legitimate categories.
+Email phishing is one of the most common cybersecurity threats. This project uses machine learning techniques to classify emails as **Phishing** or **Legitimate** based on their textual content.
 
-The system allows users to enter email text, select a machine learning model, and instantly receive a prediction with the corresponding confidence level.
+The application provides real-time predictions along with confidence scores and allows users to compare the performance of multiple machine learning models.
 
 ---
 
 ## 🚀 Features
 
-- 🔍 Detects **Phishing** and **Legitimate** emails
-- 🤖 Supports multiple ML models
+- 📧 Detect phishing and legitimate emails
+- 🤖 Multiple machine learning models
   - Logistic Regression
   - Random Forest
   - Naive Bayes
   - Support Vector Machine (SVM)
-- 📊 Displays confidence score and risk level
-- 📈 Compare performance of all trained models
-- 📥 Export evaluation metrics as CSV
-- 🧩 Modular and reusable project structure
+- 📊 Confidence score prediction
+- ⚠️ Risk level indication
+- 📈 Model comparison and evaluation
+- 🎨 Interactive Streamlit interface
+- 🧩 Modular project structure
 
 ---
 
 ## 🛠️ Tech Stack
 
+### Programming Language
+- Python
+
 ### Frontend
 - Streamlit
-
-### Backend
-- Python
 
 ### Machine Learning
 - Scikit-learn
 - TF-IDF Vectorization
-- Pickle
 
 ### Libraries
-- pandas
-- numpy
-- scikit-learn
-- streamlit
+- Pandas
+- NumPy
+- Matplotlib
 
 ---
 
@@ -58,20 +57,13 @@ phishing_email_detection/
 │   ├── utils.py
 │   └── evaluate_models.py
 │
-├── models/
-│   ├── logistic_regression/
-│   ├── random_forest/
-│   ├── naive_bayes/
-│   └── svm/
-│
 ├── scripts/
+│   └── 9_combined_train.py
 │
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
-
-> **Note:** The training dataset is intentionally excluded from this repository due to its large size.
 
 ---
 
@@ -80,7 +72,7 @@ phishing_email_detection/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/phishing-email-detection.git
+git clone https://github.com/Abhaymourya18/phishing-email-detection.git
 cd phishing-email-detection
 ```
 
@@ -90,7 +82,9 @@ cd phishing-email-detection
 pip install -r requirements.txt
 ```
 
-### Run the application
+---
+
+## ▶️ Run the Application
 
 ```bash
 streamlit run app/gui.py
@@ -98,36 +92,62 @@ streamlit run app/gui.py
 
 ---
 
-## 🧠 Machine Learning Workflow
+## 🧠 Generate Trained Models
 
-1. Email text is entered by the user.
+The training dataset and trained model files are **not included** in this repository because of their large size.
+
+To generate the models:
+
+1. Place the dataset inside the `data/` folder.
+
+Example:
+
+```text
+data/
+└── final_combined_dataset.csv
+```
+
+2. Run the training script:
+
+```bash
+python scripts/9_combined_train.py
+```
+
+The trained models will be generated automatically inside the `models/` directory.
+
+---
+
+## 🔍 Workflow
+
+1. User enters email content.
 2. Text preprocessing and cleaning.
 3. TF-IDF vectorization.
 4. Selected ML model performs prediction.
 5. Confidence score is calculated.
-6. Result is displayed with risk assessment.
+6. Prediction and risk level are displayed.
 
 ---
 
-## 📊 Model Performance
+## 📊 Models Used
 
-| Model | Accuracy | Precision | Recall | F1 Score |
-|--------|:--------:|:---------:|:------:|:--------:|
-| Logistic Regression | 95% | 93% | 94% | 94% |
-| Random Forest | 96% | 95% | 95% | 95% |
-| Naive Bayes | *Add Results* | | | |
-| Support Vector Machine | *Add Results* | | | |
+| Model | Purpose |
+|--------|----------|
+| Logistic Regression | Linear Classification |
+| Random Forest | Ensemble Learning |
+| Naive Bayes | Probabilistic Classification |
+| Support Vector Machine | Margin-based Classification |
 
 ---
 
-## 📌 Future Improvements
+## 📈 Future Improvements
 
-- Live email fetching using IMAP
+- Live email fetching (IMAP)
 - Deep Learning models (LSTM/BERT)
-- User authentication
-- Database integration
 - Email attachment analysis
 - REST API deployment
+- User authentication
+- Docker support
+- Cloud deployment
 
 ---
 
@@ -135,12 +155,10 @@ streamlit run app/gui.py
 
 **Abhay Mourya**
 
-B.Tech Computer Science Engineering (AI/ML Enthusiast)
+B.Tech Computer Science Engineering
 
 GitHub: https://github.com/Abhaymourya18
 
 ---
 
-## 📄 License
-
-This project is intended for educational and research purposes.
+## ⭐ If you found this project useful, consider giving it a star!
